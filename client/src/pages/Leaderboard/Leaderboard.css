@@ -1,0 +1,267 @@
+.leaderboard-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.leaderboard-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.time-range-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.time-range-selector label {
+  font-weight: 500;
+  color: #e5e5e5;
+  font-size: 0.875rem;
+}
+
+.time-range-select {
+  padding: 0.5rem 1rem;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  color: #ffffff;
+}
+
+.time-range-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: #9ca3af;
+}
+
+.leaderboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.top-three {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.podium-item {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.podium-item:hover {
+  transform: translateY(-4px);
+  border-color: #3a3a3a;
+}
+
+.podium-item.rank-first {
+  background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+  border-color: #fbbf24;
+  order: 2;
+}
+
+.podium-item.rank-second {
+  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  border-color: #9ca3af;
+  order: 1;
+}
+
+.podium-item.rank-third {
+  background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);
+  border-color: #fb923c;
+  order: 3;
+}
+
+.podium-rank {
+  font-size: 2rem;
+  line-height: 1;
+  display: none;
+}
+
+.podium-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #2a2a2a;
+}
+
+.podium-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #3b82f6;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.avatar-placeholder.small {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.podium-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.podium-points {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #60a5fa;
+}
+
+.leaderboard-list {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.75rem;
+  padding: 2rem;
+}
+
+.leaderboard-list h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table thead {
+  background: #0f0f0f;
+}
+
+.leaderboard-table th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.leaderboard-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #2a2a2a;
+  color: #e5e5e5;
+  font-size: 0.875rem;
+}
+
+.leaderboard-table tbody tr:hover {
+  background: #1f1f1f;
+}
+
+.leaderboard-table tbody tr.rank-first {
+  background: #78350f;
+}
+
+.leaderboard-table tbody tr.rank-second {
+  background: #374151;
+}
+
+.leaderboard-table tbody tr.rank-third {
+  background: #7c2d12;
+}
+
+.rank-cell {
+  width: 80px;
+}
+
+.rank-number {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.employee-cell {
+  width: auto;
+}
+
+.employee-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.employee-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.points-cell {
+  font-weight: 600;
+  color: #60a5fa;
+  font-size: 1rem;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .top-three {
+    grid-template-columns: 1fr;
+  }
+
+  .podium-item.rank-first {
+    order: 1;
+  }
+
+  .podium-item.rank-second {
+    order: 2;
+  }
+
+  .podium-item.rank-third {
+    order: 3;
+  }
+
+  .leaderboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}

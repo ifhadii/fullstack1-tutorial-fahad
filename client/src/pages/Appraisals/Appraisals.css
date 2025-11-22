@@ -1,0 +1,330 @@
+.appraisals-container {
+  padding: 20px;
+  background-color: transparent;
+  min-height: 100vh;
+}
+
+.appraisals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #2a2a2a;
+}
+
+.appraisals-header h1 {
+  color: #ffffff;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.appraisals-table-container {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.appraisals-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.appraisals-table thead {
+  background: #0f0f0f;
+}
+
+.appraisals-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 2px solid #2a2a2a;
+}
+
+.appraisals-table td {
+  padding: 15px;
+  border-bottom: 1px solid #2a2a2a;
+  color: #e5e5e5;
+}
+
+.appraisals-table tbody tr:hover {
+  background: #1f1f1f;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.draft {
+  background: #78350f;
+  color: #fbbf24;
+}
+
+.status-badge.in-progress {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+.status-badge.completed {
+  background: #064e3b;
+  color: #34d399;
+}
+
+.btn-edit {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 8px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background: #059669;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  margin: 0 0 20px 0;
+  color: #ffffff;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e5e5e5;
+  font-weight: 500;
+}
+
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.btn-secondary {
+  background: #4b5563;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #374151;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #9ca3af;
+  font-size: 18px;
+}
+
+.modal-large {
+  max-width: 800px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.kra-scores-section {
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.kra-score-item {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.kra-score-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kra-name {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.kra-weightage {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.kra-score-input {
+  padding: 8px;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  color: #ffffff;
+}
+
+.kra-score-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.kra-weighted-score {
+  font-size: 12px;
+  color: #60a5fa;
+  font-weight: 600;
+  text-align: right;
+}
+
+.total-score-display {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #3b82f6;
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.score-cell {
+  font-weight: 600;
+  color: #60a5fa;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .appraisals-table-container {
+    overflow-x: auto;
+  }
+
+  .appraisals-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kra-score-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}

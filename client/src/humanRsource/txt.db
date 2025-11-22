@@ -1,0 +1,117 @@
+// DBML schema for Performance Management System (PMS)
+// Use this in dbdiagram.io (DBML) or export as SQL
+
+Table departments {
+  id int [pk, increment]
+  name varchar(150) [not null]
+}
+
+Table employees {
+  id int [pk, increment]
+  full_name varchar(200) [not null]
+  job_title varchar(150)
+  department_id int [ref: > departments.id]
+  hire_date date
+  email varchar(150)
+}
+
+Table projects {
+  id int [pk, increment]
+  name varchar(250) [not null]
+  description text
+  start_date date
+  end_date date
+  status varchar(50)
+  owner_employee_id int [ref: > employees.id]
+}
+
+Table kpis {
+  id int [pk, increment]
+  name varchar(250) [not null]
+  department_id int [ref: > departments.id]
+  description text
+  unit varchar(50)
+  aggregation_method varchar(50) // e.g. sum, avg, ratio
+}
+
+Table kpi_targets {
+  id int [pk, increment]
+  kpi_id int [ref: > kpis.id]
+  period varchar(50) // e.g. 2025-Q1, 2025-01
+  target_value float
+}
+
+Table kpi_measurements {
+  id int [pk, increment]
+  kpi_id int [ref: > kpis.id]
+  employee_id int [ref: > employees.id]
+  project_id int [ref: > projects.id]
+  period varchar(50)
+  actual_value float
+  entry_date datetime [default: `current_timestamp()`]
+  source varchar(100) // e.g. jira, grafana, manual
+}
+
+Table tickets {
+  id int [pk, increment]
+  title varchar(250)
+  description text
+  created_by int [ref: > employees.id]
+  assigned_to int [ref: > employees.id]
+  created_at datetime
+  closed_at datetime
+  priority varchar(50)
+  status varchar(50)
+}
+
+Table trainings {
+  id int [pk, increment]
+  title varchar(250)
+  provider varchar(150)
+  start_date date
+  end_date date
+  created_by int [ref: > employees.id]
+}
+
+Table training_completions {
+  id int [pk, increment]
+  training_id int [ref: > trainings.id]
+  employee_id int [ref: > employees.id]
+  completion_date date
+  score float
+}
+
+Table performance_reviews {
+  id int [pk, increment]
+  employee_id int [ref: > employees.id]
+  reviewer_id int [ref: > employees.id]
+  period varchar(50)
+  overall_score float
+  comments text
+  review_date date
+}
+
+// Optional lookup tables
+Table periods {
+  id int [pk, increment]
+  name varchar(50)
+  start_date date
+  end_date date
+}
+
+// Employee master data extension
+Table employee_profiles {
+  id int [pk, increment]
+  employee_id int [ref: > employees.id]
+  national_id varchar(20)
+  phone varchar(20)
+  address text
+  birth_date date
+  marital_status varchar(50)
+  salary float
+  grade varchar(50)
+  contract_type varchar(50) // full-time, part-time, contractor
+  joining_reason text
+}
+
+
